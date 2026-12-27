@@ -1,0 +1,24 @@
+[Unit]
+Description=Shared timer and die for the Christmas dice game
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/node /opt/dice-game/server.mjs
+Environment=PORT=3411
+DynamicUser=yes
+StateDirectory=dice-game
+Restart=always
+RestartSec=1
+MemoryMax=200M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

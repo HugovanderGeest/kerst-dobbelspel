@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Kerstdag Dobbelspel, 11 spelers</title>
+<!--FONT-->
+<style>/*STYLE*/</style>
+<script>/*DRAWINGS*/</script>
+</head>
+<body>
+
+<section class="page cover" data-part="large">
+  <div class="hero">
+    <div>
+      <h1>Kerstdag<br>Dobbelspel</h1>
+      <p class="tagline walking">Cadeautjes pakken, ruilen en stelen.</p>
+      <p class="tagline seated"><b>Zonder lopen.</b> Iedereen blijft zitten.</p>
+    </div>
+    <div id="hero"></div>
+  </div>
+  <div class="intro">
+    <div>
+      <h2>Wat je nodig hebt</h2>
+      <ul>
+        <li>3 ingepakte cadeautjes per persoon, van €10 tot €15. Maak er liefst één zelf.</li>
+        <li>1 dobbelsteen.</li>
+        <li>De actiekaarten, geschud.</li>
+        <li>Een spelleider met een timer.</li>
+        <li class="seated">Een tas of doos per persoon, voor de cadeautjes.</li>
+      </ul>
+      <h2 class="second">Met wie ruil je?</h2>
+      <ul>
+        <li>Passen er meer mensen? Kies zelf.</li>
+        <li>Past er niemand? Kies zelf iemand.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Zo gaat het</h2>
+      <ol>
+        <li class="walking">Ga in een kring zitten. <span class="nb">De jongste begint.</span></li>
+        <li class="seated">Ga dicht bij elkaar in een kring zitten. <span class="nb">De jongste begint.</span></li>
+        <li>Gooi en doe wat erbij staat.</li>
+        <li>Geef de dobbelsteen door naar links. Dat is met de klok mee.</li>
+      </ol>
+      <h2 class="second seated">Blijf zitten</h2>
+      <ul class="seated">
+        <li>Zit iemand ver weg? Geef het cadeautje via de anderen door.</li>
+        <li>Kun je niet bij het midden? Laat iemand het aangeven.</li>
+        <li>Je actiekaarten geef je niet door.</li>
+        <li>Gooi pas als alles is doorgegeven.</li>
+      </ul>
+      <h2 class="second walking">Van plek ruilen</h2>
+      <ul class="walking">
+        <li>Geef eerst de dobbelsteen door.</li>
+        <li>Neem je actiekaarten mee.</li>
+        <li>Blijven de cadeautjes liggen? Dan is alles op je nieuwe plek van jou.</li>
+        <li>Gooi pas als iedereen zit.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cardsrules"><div data-line></div>
+    <h2>De actiekaarten</h2>
+    <ul>
+      <li>Gooi je een 1? Trek een kaart.</li>
+      <li>Je mag 2 kaarten in je hand hebben. Meer? Leg er een weg.</li>
+      <li>Je mag 1 kaart per beurt spelen.</li>
+      <li>Is de stapel op? Schud de gespeelde kaarten.</li>
+      <li>Je houdt je kaarten in de volgende ronde.</li>
+      <li><b>Schild</b> mag altijd. Het werkt niet als iedereen meedoet.</li>
+      <li>Na <b>Omdraaien</b> gaat de dobbelsteen naar rechts. Nog een Omdraaien? Dan weer naar links.</li>
+      <li class="seated"><b>Wie heeft dat?</b> Geef alle cadeautjes aan de volgende die het ook heeft.</li>
+      <li>Elke kaart mag in elke ronde. Op de kaart staat wanneer hij het beste is.</li>
+    </ul>
+  </div>
+  <div class="cover-foot">
+    <div><b>Printen:</b> op 100%. Eerst alle voorkanten, dan alle achterkanten. Knip langs de lijnen.</div>
+  </div>
+</section>
+
+<section class="page rounds" data-part="large">
+  <header>
+    <div>
+      <h2>De drie rondes</h2>
+    </div>
+    <div class="side">Klaar? Geef de dobbelsteen door naar links, met de klok mee.</div>
+  </header>
+  <div id="rounds"></div>
+  <div class="note"><div class="line" data-line></div>
+    <div>
+      <h3>Kan het niet?</h3>
+      <p>Moet je geven of ruilen, maar heb je niks? Dan doe je niks.</p>
+      <p>Een open cadeautje telt ook mee.</p>
+    </div>
+    <div>
+      <h3>Wie kiest?</h3>
+      <p>Ben jij aan de beurt? Dan kies jij.</p>
+      <p>Geeft iedereen <span class="walking">iets</span><span class="seated">één cadeautje</span> door? Dan kiest iedereen zelf.</p>
+    </div>
+    <div>
+      <h3>Aan het eind</h3>
+      <p>Heb je er minder dan 2? Steel van wie de meeste heeft.</p>
+      <p>Eigen cadeautje terug? Ruil het.</p>
+      <p>Je mag nog 1 keer ruilen, als de ander ook wil.</p>
+    </div>
+  </div>
+</section>
+
+<div id="sheets"></div>
+
+<script>
+/* one sentence per line, the same on the large sheet and on the small rule cards */
+const SEATED = new URLSearchParams(location.search).has('seated'); document.querySelectorAll(SEATED ? '.walking' : '.seated').forEach(e => e.remove());
+const DRAW = '<b>Trek</b> een actiekaart.', STAY = '<i>Cadeautjes blijven liggen.</i>';
+const ROUNDS = [
+  { cls: 'r1', num: '1', name: 'Verzamelen', sub: 'midden moet leeg', pip: '#00704A',
+    meta: 'Leg alle cadeautjes in het midden. Speel door tot het midden leeg is. Dan pas begint ronde&nbsp;2. Dit duurt ongeveer 45 minuten.',
+    faces: [ DRAW,
+      '<b>Iedereen geeft</b> één cadeautje door naar links.',
+      SEATED ? '<b>Ruil al je cadeautjes</b> met wie je wilt. Ook als je niks hebt.' : `<b>Ruil van plek</b> met wie je wilt. ${STAY}`,
+      '<b>Pak</b> een cadeautje uit het midden. <b>Geef</b> het aan iemand met de minste cadeautjes.',
+      '<b>Pak</b> een cadeautje uit het midden.',
+      '<b>Pak</b> een cadeautje uit het midden. <b>Open het.</b>' ] },
+  { cls: 'r2', num: '2', name: 'Ruilen', sub: '30 minuten', pip: '#1F4FB5',
+    meta: 'Zet een timer op 30 minuten. Gaat hij af? Open alles wat nog dicht is. Dan begint ronde&nbsp;3.',
+    faces: [ DRAW,
+      '<b>Open</b> een cadeautje. Alles al open? Open er een van iemand anders.',
+      '<b>Ruil een cadeautje</b> met wie je wilt. Is het nog dicht? <b>Open het.</b>',
+      '<b>Steel</b> een cadeautje, of <b>open</b> er een.',
+      '<b>Ruil een cadeautje</b> met iemand die niet naast je zit.',
+      '<b>Steel</b> een cadeautje van wie je wilt.' ] },
+  { cls: 'r3', num: '3', name: 'Stelen', sub: 'geheime tijd', pip: '#D8281E',
+    meta: 'Alles is nu open. De spelleider zet een geheime timer: 15 tot 25 minuten. Gaat hij af? Alles op jouw plek is van jou.',
+    faces: [ DRAW,
+      '<b>Geef</b> een cadeautje aan wie de minste heeft. <i>Ben jij dat? Doe niks.</i>',
+      SEATED ? '<b>Iedereen geeft</b> alle cadeautjes door naar links. Doe dat twee keer.' : `<b>Iedereen schuift</b> drie plekken naar rechts. ${STAY}`,
+      '<b>Ruil een cadeautje</b> met wie je wilt.',
+      SEATED ? '<b>Iedereen geeft</b> alle cadeautjes door naar rechts.' : `<b>Iedereen schuift</b> één plek naar links. ${STAY}`,
+      '<b>Steel</b> een cadeautje van wie je wilt.' ] },
+];
+
+document.getElementById('hero').outerHTML = HERO;
+document.querySelectorAll('[data-line]').forEach(e => e.className = 'line');
+document.getElementById('rounds').innerHTML = ROUNDS.map(r => `
+  <div class="round" style="--c:${r.pip}"><div class="line"></div>
+    <div class="label"><div class="num">${r.num}</div><div class="name">${r.name}</div><div class="meta">${r.meta}</div></div>
+    <div class="faces">${r.faces.map((f, i) => `<div class="face">${whiteDie(i + 1, r.pip)}<p>${f}</p></div>`).join('')}</div>
+  </div>`).join('');
+
+const TYPES = {
+  shield:    { name: 'Schild', text: 'Wil iemand van je stelen of met je ruilen? Laat deze kaart zien. Het gaat niet door.', when: 'Mag altijd. Het&nbsp;beste in&nbsp;ronde&nbsp;3.' },
+  joker:     { name: 'Joker', text: 'Gooi niet. Doe wat er bij de 6 staat.', when: 'Alle rondes. Het&nbsp;beste in&nbsp;ronde&nbsp;1.' },
+  swap:    { name: 'Ruilen', text: 'Ruil een cadeautje met wie je wilt.', when: 'Alle rondes. Het&nbsp;beste in&nbsp;ronde&nbsp;2.' },
+  reverse: { name: 'Omdraaien', text: 'Draai het spel om. De dobbelsteen gaat nu de andere kant op.', when: 'Alle rondes. Het&nbsp;beste in&nbsp;ronde&nbsp;3.' },
+  rain:     { name: 'Cadeautjesregen', text: 'Iedereen geeft 1 cadeautje door naar links.', when: 'Alle rondes. Het&nbsp;beste in&nbsp;ronde&nbsp;2.' },
+  double:    { name: 'Dubbel stelen', text: 'Steel 2 cadeautjes van één persoon.', when: 'Alle rondes. Het&nbsp;beste in&nbsp;ronde&nbsp;3.' },
+  guess:      { name: 'Raad het', text: 'Raad wat er in iemands dichte cadeautje zit. Open het. Goed? Dan is het van jou. Alles open? Raad wie het kocht.', when: 'Alle rondes. Het&nbsp;beste in&nbsp;ronde&nbsp;1.' },
+  who:      { name: 'Wie heeft dat?', text: 'Noem iets wat meer mensen hebben, zoals een bril. ' + (SEATED ? 'Zij geven alles aan elkaar door, naar links.' : 'Zij ruilen van plek. Cadeautjes blijven liggen.'), when: 'Alle rondes. Het&nbsp;beste in&nbsp;ronde&nbsp;3.' },
+  shift:{ name: 'Opschuiven', text: 'Iedereen schuift één plek. Jij kiest: links of rechts. Cadeautjes blijven liggen.', when: 'Alle rondes. Het&nbsp;beste in&nbsp;ronde&nbsp;3.' },
+  passon: { name: 'Doorgeven', text: 'Iedereen geeft alle cadeautjes door. Jij kiest: naar links of naar rechts.', when: 'Alle rondes. Het&nbsp;beste in&nbsp;ronde&nbsp;3.' },
+};
+const DECK = ['shield','joker','swap','reverse','guess','rain','double','who','shift', 'shield','joker','swap','reverse','guess','rain','guess','who','shift',
+  /* one extra sheet: one of every kind */ 'shield','joker','swap','reverse','guess','rain','double','who','shift'].map(k => SEATED && k === 'shift' ? 'passon' : k);
+const front = k => { const t = TYPES[k]; return `
+  <div class="card front" style="--c:${CORNER[k][1]}">${corners(k)}<div class="frame">
+    <div class="top">${ICONS[k]}</div>
+    <div class="body"><h3>${t.name}</h3><div class="text">${t.text}</div><div class="when">${t.when}</div></div>
+  </div></div>`; };
+
+const back = () => `<div class="card back">${BACK}</div>`;
+
+const block = r => `<div class="blk" style="--c:${r.pip}"><div class="rt"><span>Ronde ${r.num}: ${r.name}</span><small>${r.sub}</small></div>${r.faces.map((f, i) => `<div class="row">${whiteDie(i + 1, r.pip)}<span>${f}</span></div>`).join('')}</div>`;
+const paragraph = (c, h, t) => `<div class="blk" style="--c:${c}"><div class="txt"><b>${h}</b> ${t}</div></div>`;
+const PUBLIC = new URLSearchParams(location.search).has('public');
+const QR = SEATED ? (PUBLIC ? `QR_SEATED_PUBLIC` : `QR_SEATED_OWN`) : !PUBLIC ? `QR_OWN` : `QR_PUBLIC`;
+const rcFront = () => `<div class="rc f"><div class="in">${block(ROUNDS[0])}<div class="sep"></div>${block(ROUNDS[1])}</div></div>`;
+const rcBack = () => `<div class="rc b"><div class="in">${block(ROUNDS[2])}<div class="sep"></div>
+  ${paragraph('#000', 'Na je beurt:', 'Geef de dobbelsteen door naar links.' + (SEATED ? '' : ' Ga je van plek? Geef hem eerst.'))}
+  ${SEATED ? paragraph('#000', 'Blijf zitten:', 'Zit iemand ver weg? Geef het cadeautje via de anderen door.') : paragraph('#000', 'Met wie ruil je?', 'Past er niemand? Of passen er meer mensen? Kies zelf.')}
+  ${paragraph('#000', 'Actiekaarten:', 'Je mag er 2 in je hand hebben en 1 per beurt spelen. Schild mag altijd.')}
+  ${paragraph('#000', 'Aan het eind:', 'Heb je er minder dan 2? Steel van wie de meeste heeft. Eigen cadeautje terug? Ruil het. Je mag nog 1 keer ruilen, als de ander ook wil.')}
+  <div class="site">${QR}<span><b>kerst.gohugo.nl</b><br>timer en dobbelsteen${SEATED ? '<br>zonder lopen' : ''}</span></div>
+</div></div>`;
+
+const PER = 9, RULE_SHEETS = [2, 4, 4, 4], CARD_SHEETS = [9, 9, 9];  /* rule cards are 96 x 138 mm, 4 on a sheet; the sheet with 2 comes first, as a test */
+const page = (cap, inner, cls = '') => `<section class="page sheet" data-part="cards"><div class="cap ${cls}">${cap}</div>${inner}</section>`;
+/* back: every row of 3 mirrored left to right, the text itself is not */
+const mirror = slots => { const u = []; for (let r = 0; r < 3; r++) u.push(slots[r*3+2], slots[r*3+1], slots[r*3]); return u; };
+const fourSlots = n => Array.from({ length: 4 }, (_, i) => i < n), mirrorPairs = v => v.map((_, i) => v[i % 2 ? i - 1 : i + 1]);
+const textLines = (x, y, w, n) => Array.from({ length: n }, (_, i) => `<path d="M${x} ${y + i * 4}h${i % 3 === 2 ? w * .6 : w}" stroke="#AAA" stroke-width="1.1"/>`).join('');
+const DRAWING = `<svg class="drawing" viewBox="0 0 190 70" fill="none" stroke="#000" stroke-width=".8" stroke-linejoin="round" stroke-linecap="round" font-family="Zilla Slab" font-size="5.2">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00704A" stroke="none"/></marker></defs>
+  <g><path d="M17 22h26l5 30H12z" fill="#fff"/>${textLines(20, 28, 19, 5)}<path d="M12 52h36" stroke="#D8281E" stroke-width="2.6"/>
+    <rect x="8" y="8" width="44" height="15" rx="3" fill="#E3E3E3"/><path d="M13 19h34"/></g>
+  <g transform="translate(65 0)"><rect x="4" y="17" width="24" height="35" fill="#fff" stroke-dasharray="1.6 1.6"/>${textLines(8, 23, 16, 6)}<path d="M4 52h24" stroke="#D8281E" stroke-width="2.6"/>
+    <rect x="32" y="17" width="24" height="35" fill="#fff"/><path d="M32 52h24" stroke="#D8281E" stroke-width="2.6"/>
+    <path d="M16 13C21 4 39 4 43.500 12" stroke="#00704A" stroke-width="1.6" marker-end="url(#arrow)"/></g>
+  <g transform="translate(130 0)"><rect x="15" y="4" width="30" height="33" fill="#fff"/><path d="M30 9v20" stroke="#00704A" stroke-width="1.6" marker-end="url(#arrow)"/><path d="M15 36h30" stroke="#D8281E" stroke-width="2.6"/>
+    <rect x="8" y="37.500" width="44" height="15" rx="3" fill="#E3E3E3"/><path d="M13 48.500h34"/></g>
+  <g stroke="none" fill="#000" text-anchor="middle"><text x="30" y="60" font-weight="700">Zo komt hij eruit</text><text x="30" y="66">rode rand naar je toe</text>
+    <text x="95" y="60" font-weight="700">Sla hem om als een boek</text><text x="95" y="66">rode rand blijft naar je toe</text>
+    <text x="160" y="60" font-weight="700">Zet hem achterin de lade</text><text x="160" y="66">rode rand naar beneden</text></g>
+</svg>`;
+const PAPER_GUIDE = `<div class="guide"><h2>Zo leg je het papier terug</h2>${DRAWING}
+  <ol>
+    <li>Haal het andere papier uit de lade.</li>
+    <li>Sla dit vel om, als een bladzijde van een boek.</li>
+    <li>Zet het in de lade: rode rand naar beneden, tekst naar achteren.</li>
+    <li>Print pagina 1 van de achterkanten. Controleer het vel.</li>
+    <li>Goed? Print de voorkanten 2 t/m 8. Draai de hele stapel net zo om. Print de achterkanten 2 t/m 8.</li>
+  </ol>
+  <p class="warning"><b>Staat de achterkant op zijn kop?</b> Zet de stapel straks met de rode rand naar boven.<br><b>Is er over de tekst heen geprint?</b> Zet de stapel straks met de tekst naar voren.</p></div>`;
+/* ?public=1 gives the version for the website: instructions for any printer */
+const PRINT_GUIDE = `<div class="guide"><h2>Zo print je het spel</h2>
+  <ol>
+    <li>Print alles dubbelzijdig, op 100%. Kies: omslaan langs de lange kant.</li>
+    <li>Print eerst alleen pagina 1 en 2. Staat de achterkant goed? Print dan de rest.</li>
+    <li>Gebruik stevig papier, als je printer dat aankan. 160 grams is mooi.</li>
+    <li>Knip de kaartjes los langs de lijnen, vanaf de voorkant.</li>
+    <li>Schud de 27 actiekaarten en leg ze op een stapel.</li>
+  </ol>
+  <p class="warning"><b>Dit zit erin:</b> 14 kaartjes met de spelregels, 27 actiekaarten en 1 groot blad met alle uitleg.<br><b>Timer en dobbelsteen nodig?</b> Die staan gratis op kerst.gohugo.nl.</p></div>`;
+const KIND = SEATED ? ' zonder lopen' : '';
+const nineSlots = n => Array.from({ length: PER }, (_, i) => i < n);
+const grid = (slots, f, cls) => `<div class="grid ${cls}">${slots.map((v, i) => v ? f(i) : '<div class="empty"></div>').join('')}</div>`;
+let html = '', nr = 1, cardIndex = 0;
+RULE_SHEETS.forEach((n, s) => {
+  const frontTitle = `Vel ${s + 1}, voorkant: spelregels${KIND}`;
+  html += page(frontTitle, `<div class="edge"></div>` + grid(fourSlots(n), rcFront, 'rcgrid') + (s === 0 ? (PUBLIC ? PRINT_GUIDE : PAPER_GUIDE) : ''), 'm'); nr++;
+  html += page(`Vel ${s + 1}, achterkant: spelregels${KIND}. Knip vanaf de voorkant.`, grid(mirrorPairs(fourSlots(n)), rcBack, 'rcgrid'), 'm'); nr++;
+});
+CARD_SHEETS.forEach((n, s) => {
+  html += page(`Vel ${s + 5}, voorkant: actiekaarten${KIND}`, `<div class="edge"></div>` + grid(nineSlots(n), () => front(DECK[cardIndex++]), ''), 'm'); nr++;
+  html += page(`Vel ${s + 5}, achterkant: actiekaarten${KIND}. Knip vanaf de voorkant.`, grid(mirror(nineSlots(n)), back, ''), 'm'); nr++;
+});
+document.getElementById('sheets').outerHTML = html;
+/* the large sheet at the end: instructions on the front, the three rounds on the back */
+document.querySelectorAll('[data-part="large"]').forEach(p => document.body.append(p));
+/* ?part=... keeps only that part, so every pdf gets exactly its own sheets */
+if (PUBLIC) document.querySelector('.cover-foot div').innerHTML = '<b>Printen:</b> dubbelzijdig, op 100%, omslaan langs de lange kant. Timer en dobbelsteen: <b>kerst.gohugo.nl</b>';
+if (SEATED) document.title = 'Kerstdag Dobbelspel zonder lopen, 11 spelers';
+const part = new URLSearchParams(location.search).get('part');
+if (part) document.querySelectorAll('.page').forEach(p => p.dataset.part === part || p.remove());
+</script>
+</body>
+</html>

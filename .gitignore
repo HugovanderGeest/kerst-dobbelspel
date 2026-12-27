@@ -1,0 +1,11 @@
+# built by print/build.py, print/make_pdf.py and web/build.py
+/print/print.html
+/print/out/
+/web/out/
+# QR codes of your own game
+/print/qr-own.json
+# test output
+/web/test/shots/
+__pycache__/
+# scripts for the live server, only on my own computer
+/prive/
